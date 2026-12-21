@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterWatch</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-water"></i></div>
+        <div>
+          <h1 class="brand-title">WaterWatch!!</h1>
+          <p class="brand-subtitle">Dynamic Telemetry Grid & Real-Time Rerouting (J01 - J05)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="polling-pill">
+          <span class="ping-dot"></span>
+          <span>Live Polling: <strong id="timer-counter">10s</strong></span>
+        </div>
+        <button id="refresh-btn" class="btn-action">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Area Risk Status Cards -->
+    <section>
+      <h2 class="section-title">Area Inundation Risk Status (`area_risk_status`)</h2>
+      <div id="area-cards-container" class="area-grid"></div>
+    </section>
+
+    <!-- Mid Section: Controls + Map -->
+    <div class="mid-grid">
+
+      <!-- Left Controls -->
+      <div class="left-controls">
+        
+        <!-- Navigation Advisor -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                <i class="fa-solid fa-route icon-blue"></i> Dynamic Navigation Advisor
+              </h2>
+              <p class="card-subtitle">Select road to query live flood condition and Dijkstra detours</p>
+            </div>
+            <span class="badge-tag">SQL Routing</span>
+          </div>
+
+          <div class="form-group">
+            <label for="road-select" class="form-label">Target Road Choice</label>
+            <select id="road-select" class="select-dropdown"></select>
+          </div>
+
+          <!-- Dynamic Output Card -->
+          <div id="route-output-card" class="route-output"></div>
+
+          <div class="card-footer">
+            <span><i class="fa-solid fa-circle-info"></i> Detours prioritize low-risk connected junctions</span>
+            <span id="last-updated">Updated: Just now</span>
+          </div>
+        </section>
+
+        <!-- Area Telemetry Details -->
+        <section class="card">
+          <div class="telemetry-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-satellite-dish icon-indigo"></i> Area Telemetry Metrics
+            </h2>
+            <span id="telemetry-area-name" class="area-tag">--</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <!-- Precipitation -->
+            <div class="metric-box">
+              <span class="metric-label">Precipitation Prob.</span>
+              <div class="metric-val-wrap">
+                <span id="metric-precip" class="metric-value">--</span>
+                <span class="metric-unit">%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="bar-precip" class="progress-bar-fill fill-blue" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Citizen Reports Count -->
+            <div class="metric-box">
+              <span class="metric-label">Citizen Reports (30m)</span>
+              <div class="metric-val-wrap">
+                <span id="metric-reports" class="metric-value">--</span>
+                <span class="metric-unit">flags</span>
+              </div>
+              <span class="metric-footnote">Crowd-verified data</span>
+            </div>
+
+            <!-- Drain Fillup -->
+            <div class="metric-box">
+              <span class="metric-label">Drain Consumption</span>
+              <div class="metric-val-wrap">
+                <span id="metric-drain" class="metric-value">--</span>
+                <span class="metric-unit">% full</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div id="bar-drain" class="progress-bar-fill fill-cyan" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Water Level -->
+            <div class="metric-box">
+              <span class="metric-label">Water Level Reading</span>
+              <div class="metric-val-wrap">
+                <span id="metric-water-level" class="metric-value" style="font-size: 1rem;">--</span>
+              </div>
+              <span class="metric-footnote">Citizen field log</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Leaflet Map -->
+      <section class="card map-card">
+        <div class="card-header" style="margin-bottom: 0.75rem;">
+          <div>
+            <h2 class="card-title">
+              <i class="fa-solid fa-map-location-dot icon-blue"></i> Real-World Kolkata Road Network
+            </h2>
+            <p class="card-subtitle">Snapping J01 (Chingrighata) to J05 (Karunamoyee / Sector V)</p>
+          </div>
+          <span class="badge-tag">OSRM Snapped</span>
+        </div>
+
+        <div id="map"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
